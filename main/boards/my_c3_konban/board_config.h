@@ -1,1 +1,31 @@
+#ifndef _BOARD_CONFIG_H_
+#define _BOARD_CONFIG_H_
 
+#include <driver/gpio.h>
+
+#define AUDIO_INPUT_SAMPLE_RATE  24000
+#define AUDIO_OUTPUT_SAMPLE_RATE 24000
+
+// I2S音频引脚 康小班功放板
+#define AUDIO_I2S_GPIO_WS      GPIO_NUM_6
+#define AUDIO_I2S_GPIO_BCLK    GPIO_NUM_7
+#define AUDIO_I2S_GPIO_DIN     GPIO_NUM_8
+#define AUDIO_I2S_GPIO_DOUT    GPIO_NUM_8
+
+// ES8311 I2C 配置引脚，OLED屏幕共用这组I2C总线
+#define AUDIO_CODEC_I2C_SDA_PIN GPIO_NUM_4
+#define AUDIO_CODEC_I2C_SCL_PIN GPIO_NUM_5
+
+// 0.96寸OLED 128*64
+#define DISPLAY_WIDTH  128
+#define DISPLAY_HEIGHT 64
+#define DISPLAY_MIRROR_X false
+#define DISPLAY_MIRROR_Y false
+
+// 按键：按下启动对话，按键GPIO9接GND
+#define BOOT_BUTTON_GPIO GPIO_NUM_9
+
+// 板载LED，本板子不用，填无效引脚
+#define BUILTIN_LED_GPIO GPIO_NUM_NC
+
+#endif
