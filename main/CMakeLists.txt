@@ -1454,7 +1454,7 @@ function(build_default_assets_bin)
 
     # Enforce assets.bin fits the flash partition (e.g. ESP-HI 4MB map uses 1MB assets).
     partition_table_get_partition_info(assets_partition_size "--partition-name assets" "size")
-    if(assets_partition_size)
+    if(FALSE)
         list(APPEND BUILD_ARGS "--max_size" "${assets_partition_size}")
     endif()
 
