@@ -661,6 +661,9 @@ choice BOARD_TYPE
     config BOARD_TYPE_XMINI_C3_V3
         bool "Xmini C3 V3"
         depends on IDF_TARGET_ESP32C3
+    config BOARD_TYPE_MY_C3_LMD2718
+        bool "My C3 LMD2718 (ESP32-C3 + LMD2718 + NS4168)"
+        depends on IDF_TARGET_ESP32C3
     config BOARD_TYPE_XORIGIN_AIPI_LITE
         bool "XOrigin AiPi-Lite"
         depends on IDF_TARGET_ESP32S3
