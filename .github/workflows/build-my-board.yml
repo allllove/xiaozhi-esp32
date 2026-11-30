@@ -1,0 +1,36 @@
+name: Build my-c3-lmd2718
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "main/boards/my-c3-lmd2718/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fix git ownership
+        shell: bash
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Build firmware
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          python scripts/build.py my-c3-lmd2718 \
+            --language zh-CN \
+            --wake-word disabled
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-c3-lmd2718
+          path: build/merged-binary.bin
+          if-no-files-found: error
