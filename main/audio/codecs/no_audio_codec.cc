@@ -58,7 +58,7 @@ NoAudioCodecDuplex::NoAudioCodecDuplex(int input_sample_rate, int output_sample_
 
         },
         .gpio_cfg = {
-            .mclk = I2S_GPIO_UNUSED,
+            .mclk = (gpio_num_t)0,
             .bclk = bclk,
             .ws = ws,
             .dout = dout,
