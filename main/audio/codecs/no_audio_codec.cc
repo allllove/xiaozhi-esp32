@@ -71,7 +71,9 @@ NoAudioCodecDuplex::NoAudioCodecDuplex(int input_sample_rate, int output_sample_
         }
     };
     ESP_ERROR_CHECK(i2s_channel_init_std_mode(tx_handle_, &std_cfg));
-    ESP_ERROR_CHECK(i2s_channel_init_std_mode(rx_handle_, &std_cfg));
+    i2s_std_config_t rx_cfg = std_cfg;
+    rx_cfg.slot_cfg.slot_mask = I2S_STD_SLOT_RIGHT;
+    ESP_ERROR_CHECK(i2s_channel_init_std_mode(rx_handle_, &rx_cfg));
     ESP_LOGI(TAG, "Duplex channels created");
 }
 
